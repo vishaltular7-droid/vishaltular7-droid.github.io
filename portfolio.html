@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishal Tular | AI & Computer Science</title>
+    <!-- Distinctive Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --text: #ffffff;
+            --accent: #d4ff00;
+            /* Acid Yellow */
+            --muted: #888888;
+            --font-display: 'Bricolage Grotesque', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+            --gutter: clamp(1rem, 5vw, 4rem);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-mono);
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        /* Essential Background Texture */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Custom Selection */
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        /* Layout */
+        .viewport {
+            padding: var(--gutter);
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Header / Logo */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15vh;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .status {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.3;
+                transform: scale(1.2);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            margin-bottom: 25vh;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 15vw, 14rem);
+            font-weight: 800;
+            line-height: 0.85;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            margin-left: -0.05em;
+        }
+
+        .hero .subtitle {
+            margin-top: 2rem;
+            max-width: 600px;
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--muted);
+            border-left: 2px solid var(--accent);
+            padding-left: 2rem;
+        }
+
+        .highlight {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 20vh;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            display: block;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+        }
+
+        /* Projects - Brutalist List */
+        .project-list {
+            list-style: none;
+        }
+
+        .project-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 0;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .project-item:hover {
+            padding-left: 2rem;
+            border-bottom-color: var(--accent);
+        }
+
+        .project-link {
+            text-decoration: none;
+            color: inherit;
+            display: grid;
+            grid-template-columns: 80px 1fr auto;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .project-num {
+            font-size: 1.5rem;
+            font-family: var(--font-display);
+            font-weight: 200;
+            color: var(--muted);
+        }
+
+        .project-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 4.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .project-item:hover .project-title {
+            color: var(--accent);
+        }
+
+        .project-desc {
+            max-width: 400px;
+            font-size: 0.9rem;
+            color: var(--muted);
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.4s ease;
+        }
+
+        .project-item:hover .project-desc {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .project-tags {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-top: 1rem;
+        }
+
+        /* About / Philosophy */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+        }
+
+        .about-text {
+            font-size: 1.25rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text strong {
+            color: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact-cta {
+            background: var(--surface);
+            padding: 6rem var(--gutter);
+            text-align: center;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 6vw, 5rem);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            line-height: 0.9;
+        }
+
+        .email-link {
+            font-family: var(--font-display);
+            font-size: clamp(1rem, 4vw, 3rem);
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 2px solid var(--accent);
+            transition: opacity 0.3s;
+        }
+
+        .email-link:hover {
+            opacity: 0.7;
+        }
+
+        /* Custom Cursor Decoration */
+        .cursor-reveal {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            background: var(--accent);
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Staggered Load Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 10vh;
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .project-link {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .project-num {
+                display: none;
+            }
+
+            .project-desc {
+                opacity: 1;
+                transform: none;
+                margin-top: 1rem;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-reveal" id="cursor"></div>
+
+    <div class="viewport">
+        <header>
+            <div class="logo">VISHALTULAR<span>_</span></div>
+            <div class="status">AI SYSTEMS DESIGNER / DEVELOPER</div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h1 class="reveal">BUILDING<br>THE<br>INTELLECT</h1>
+                <div class="subtitle reveal" style="transition-delay: 0.2s;">
+                    I'm <span class="highlight">Vishal Tular</span>. A computer science engineer obsessed with the
+                    convergence of logic and cognition. I don't just write code; I architect autonomous intelligence.
+                </div>
+            </section>
+
+            <section id="projects">
+                <span class="section-label reveal">LATEST_OUTPUTS [03]</span>
+                <ul class="project-list">
+                    <li class="project-item reveal" style="transition-delay: 0.1s;">
+                        <a href="#" class="project-link">
+                            <span class="project-num">01</span>
+                            <div>
+                                <h3 class="project-title">Neural Architect</h3>
+                                <div class="project-tags">GENERATIVE / DEEP LEARNING / SPATIAL</div>
+                            </div>
+                            <p class="project-desc">A deep learning framework capable of generating structural
+                                engineering designs for complex architectures in real-time.</p>
+                        </a>
+                    </li>
+                    <li class="project-item reveal" style="transition-delay: 0.2s;">
+                        <a href="#" class="project-link">
+                            <span class="project-num">02</span>
+                            <div>
+                                <h3 class="project-title">Ghost Shell</h3>
+                                <div class="project-tags">CV / EDGE / SECURITY</div>
+                            </div>
+                            <p class="project-desc">Hyper-efficient computer vision model deployed on low-power edge
+                                devices for zero-latency spatial awareness.</p>
+                        </a>
+                    </li>
+                    <li class="project-item reveal" style="transition-delay: 0.3s;">
+                        <a href="#" class="project-link">
+                            <span class="project-num">03</span>
+                            <div>
+                                <h3 class="project-title">Entropy Engine</h3>
+                                <div class="project-tags">RL / CHAOS MGMT / SCALING</div>
+                            </div>
+                            <p class="project-desc">Reinforcement learning engine designed to optimize high-entropy
+                                resource distribution across decentralized networks.</p>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="about">
+                <span class="section-label reveal">CORE_LOGIC</span>
+                <div class="about-grid">
+                    <div class="about-text reveal">
+                        <p>Foundation: <strong>Computer Science</strong>. Drive: <strong>Machine Learning</strong>.
+                            Mission: <strong>Building the future of AI</strong>.</p>
+                        <p>I specialize in high-performance neural architectures and distributed systems. My focus
+                            remains on bridge the gap between theoretical research and production-grade intelligent
+                            software.</p>
+                    </div>
+                    <div class="about-text reveal" style="transition-delay: 0.1s;">
+                        <p>Currently deep-diving into transformer optimization and neuro-symbolic reasoning. Based in
+                            the digital ether, shipping code that learns.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact">
+                <div class="contact-cta reveal">
+                    <h2>INITIATE<br>COLLABORATION?</h2>
+                    <a href="mailto:vishaltular@example.com" class="email-link">VISHALTULAR@OFFLINE.COM</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div>&copy; 2024 VISHAL TULAR</div>
+            <div>VER_2.1 // ALL LOGIC RESERVED</div>
+            <div>SCROLL TO TOP</div>
+        </footer>
+    </div>
+
+    <script>
+        // Reveal Logic
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Cursor Glow
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Hover Effect on Project Items for mobile/desktop
+        document.querySelectorAll('.project-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                cursor.style.width = '400px';
+                cursor.style.height = '400px';
+                cursor.style.opacity = '0.2';
+            });
+            item.addEventListener('mouseleave', () => {
+                cursor.style.width = '250px';
+                cursor.style.height = '250px';
+                cursor.style.opacity = '0.1';
+            });
+        });
+    </script>
+</body>
+
+</html>
